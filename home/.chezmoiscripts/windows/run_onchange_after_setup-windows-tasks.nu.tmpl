@@ -1,42 +1,19 @@
 {{ if eq .osid "windows" -}}
 #!/usr/bin/env nu
 
-use {{ joinPath .chezmoi.workingTree "scripts" "windows" "helpers" "refresh-path.nu" | quote }}
-refresh-path
-
-# Task schema: {{ include (joinPath .chezmoi.workingTree "home" ".chezmoitemplates" "windows-task.xml") | sha256sum }}
+# Task schema: {{ include (joinPath .chezmoi.sourceDir ".chezmoitemplates" "windows-task.xml") | sha256sum }}
+# Task ignore fingerprint: {{ includeTemplate "dot_config/windows-tasks/.chezmoiignore" . | sha256sum }}
 # Task user: {{ output "whoami.exe" | trim }}
 # Machine purpose: {{ .computerPurpose }}
-# Package lists: {{ include (joinPath .chezmoi.workingTree "home" ".chezmoidata" "windows" "packages.toml") | sha256sum }} {{ include (joinPath .chezmoi.workingTree "home" ".chezmoidata" "common" "packages.toml") | sha256sum }}
-# dagu - Start Service: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "dagu - Start Service.xml.tmpl") | sha256sum }}
-# n8n - Start Service: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "n8n - Start Service.xml.tmpl") | sha256sum }}
-# Podman - Start Machine: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "Podman - Start Machine.xml.tmpl") | sha256sum }}
-# RClone - Media - WebDav: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "RClone - Media - WebDav.xml.tmpl") | sha256sum }}
-# RClone - Mount Personal Drive - Google Drive: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "RClone - Mount Personal Drive - Google Drive.xml.tmpl") | sha256sum }}
-# RClone - Mount Personal Folder - Google Drive: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "RClone - Mount Personal Folder - Google Drive.xml.tmpl") | sha256sum }}
-# RClone - Mount Notes Drive - Google Drive: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "RClone - Mount Notes Drive - Google Drive.xml.tmpl") | sha256sum }}
-# RClone - Mount Notes Folder - Google Drive: {{ include (joinPath .chezmoi.workingTree "home" "dot_config" "windows-tasks" "RClone - Mount Notes Folder - Google Drive.xml.tmpl") | sha256sum }}
+{{ range $path := glob (joinPath .chezmoi.sourceDir "dot_config/windows-tasks/*") -}}
+# Task fingerprint: {{ include $path | sha256sum }}
+{{ end -}}
 
-let tasks = [
-  [tool name];
-  [dagu "dagu - Start Service"]
-  [n8n "n8n - Start Service"]
-  [podman "Podman - Start Machine"]
-  {{- if eq .computerPurpose "personal" }}
-  [rclone "RClone - Media - WebDav"]
-  {{- end }}
-  [rclone "RClone - Mount Personal Drive - Google Drive"]
-  [rclone "RClone - Mount Personal Folder - Google Drive"]
-  [rclone "RClone - Mount Notes Drive - Google Drive"]
-  [rclone "RClone - Mount Notes Folder - Google Drive"]
-]
+let dir = ($nu.home-dir | path join ".config" "windows-tasks")
+let tasks = (^chezmoi --config {{ .chezmoi.configFile | quote }} --source {{ .chezmoi.workingTree | quote }} managed --include=files --path-style=absolute $dir | lines | where {|file| ($file | path parse | get extension) == "xml" })
 
-for task in $tasks {
-  if (which $task.tool | is-empty) {
-    print $"($task.tool) is not installed, skipping ($task.name)."
-    continue
-  }
-  let xml = ($nu.home-dir | path join ".config" "windows-tasks" $"($task.name).xml")
-  ^schtasks /create /tn $task.name /xml $xml /f
+for file in $tasks {
+  let name = ($file | path parse | get stem)
+  ^schtasks /create /tn $name /xml $file /f
 }
 {{ end -}}
