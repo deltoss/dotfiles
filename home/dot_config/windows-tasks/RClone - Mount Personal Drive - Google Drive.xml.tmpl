@@ -1,0 +1,2 @@
+{{- $remote := ternary "personal-google-drive:" "personal-google-drive:PC-Related Files" (eq .computerPurpose "personal") -}}
+{{ includeTemplate "windows-task.xml" (dict "arguments" (printf "--headless powershell -NoProfile -Command \"rclone mount --network-mode --vfs-cache-mode full --vfs-cache-max-size 20G --buffer-size 32M --dir-cache-time 1h --poll-interval 30s --vfs-read-chunk-size 32M '%s' R:\"" $remote) "longRunning" false) -}}
