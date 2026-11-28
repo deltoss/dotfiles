@@ -1,11 +1,11 @@
 {{ if eq .osid "windows" -}}
 #!/usr/bin/env nu
 
-# Task schema: {{ include (joinPath .chezmoi.sourceDir ".chezmoitemplates" "windows-task.xml") | sha256sum }}
+# Task schema: {{ include (joinPath .chezmoi.workingTree "home" ".chezmoitemplates" "windows-task.xml") | sha256sum }}
 # Task ignore fingerprint: {{ includeTemplate "dot_config/windows-tasks/.chezmoiignore" . | sha256sum }}
 # Task user: {{ output "whoami.exe" | trim }}
 # Machine purpose: {{ .computerPurpose }}
-{{ range $path := glob (joinPath .chezmoi.sourceDir "dot_config/windows-tasks/*") -}}
+{{ range $path := glob (joinPath .chezmoi.workingTree "home" "dot_config/windows-tasks/*") -}}
 # Task fingerprint: {{ include $path | sha256sum }}
 {{ end -}}
 
