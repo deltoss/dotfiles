@@ -9,6 +9,14 @@
 # Task fingerprint: {{ include $path | sha256sum }}
 {{ end -}}
 
+# Self-elevate to Administrator if needed
+let is_admin = gsudo status --json | from json | get IsElevated
+if not $is_admin {
+  print "Requesting administrator privileges..."
+  gsudo nu $env.CURRENT_FILE
+  exit $env.LAST_EXIT_CODE
+}
+
 let dir = ($nu.home-dir | path join ".config" "windows-tasks")
 let tasks = (^chezmoi --config {{ .chezmoi.configFile | quote }} --source {{ .chezmoi.workingTree | quote }} managed --include=files --path-style=absolute $dir | lines | where {|file| ($file | path parse | get extension) == "xml" })
 
