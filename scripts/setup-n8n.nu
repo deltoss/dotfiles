@@ -6,5 +6,6 @@ if (sys host).name =~ "Linux" {
     return
   }
   systemctl --user daemon-reload
-  systemctl --user enable --now n8n.service
+  systemctl --user enable n8n.service
+  systemctl --user restart n8n.service
 }

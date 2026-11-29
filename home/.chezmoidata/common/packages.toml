@@ -214,6 +214,8 @@ tool = "n8n"
 tags = ["all"]
 package_type = "npm"
 id = "n8n"
+# Allow sqlite3's native build on n8n installs and updates, without a global approval.
+args = ["--ignore-scripts=false", "--allow-scripts=sqlite3"]
 
 # --- uv ---
 
