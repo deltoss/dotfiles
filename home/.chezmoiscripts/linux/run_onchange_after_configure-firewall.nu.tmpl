@@ -5,16 +5,23 @@ print ''
 print $"(ansi bo)(ansi green)Configuring firewall...(ansi reset)"
 
 {{ if eq .osid "linux-cachyos" }}
+{{ $helper := joinPath .chezmoi.workingTree "scripts" "linux" "configure-scoped-firewall.nu" }}
+# Helper hash: {{ include $helper | sha256sum }}
+use {{ $helper | quote }}
+
 let ufw_available = which ufw | is-not-empty
 
 if ($ufw_available == false) {
   print $"(ansi yellow)ufw not found, skipping firewall configuration.(ansi reset)"
 } else {
   {{ range .firewall.ports }}
+  {{ if or (has "all" .tags) (has $.computerPurpose .tags) }}
   {{ $port := .port | toString | replace "-" ":" }}
   print $"(ansi green){{ if hasKey . "description" }}{{ .description }}{{ else }}Port {{ .port }}{{ end }}(ansi reset)"
   {{ if eq .action "allow" }}
-    {{ if eq .protocol "any" }}
+    {{ if hasKey . "sources" }}
+      configure-scoped-firewall {{ $port | quote }} {{ .protocol | quote }} {{ .sources | toJson }}
+    {{ else if eq .protocol "any" }}
       sudo ufw allow {{ $port }}
     {{ else }}
       sudo ufw allow {{ $port }}/{{ .protocol }}
@@ -25,6 +32,7 @@ if ($ufw_available == false) {
     {{ else }}
       sudo ufw deny {{ $port }}/{{ .protocol }}
     {{ end }}
+  {{ end }}
   {{ end }}
   {{ end }}
 }
