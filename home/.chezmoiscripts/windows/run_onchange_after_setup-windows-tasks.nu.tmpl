@@ -1,0 +1,19 @@
+{{ if eq .osid "windows" -}}
+#!/usr/bin/env nu
+
+# Task schema: {{ include (joinPath .chezmoi.workingTree "home" ".chezmoitemplates" "windows-task.xml") | sha256sum }}
+# Task ignore fingerprint: {{ includeTemplate "dot_config/windows-tasks/.chezmoiignore" . | sha256sum }}
+# Task user: {{ output "whoami.exe" | trim }}
+# Machine purpose: {{ .computerPurpose }}
+{{ range $path := glob (joinPath .chezmoi.workingTree "home" "dot_config/windows-tasks/*") -}}
+# Task fingerprint: {{ include $path | sha256sum }}
+{{ end -}}
+
+let dir = ($nu.home-dir | path join ".config" "windows-tasks")
+let tasks = (^chezmoi --config {{ .chezmoi.configFile | quote }} --source {{ .chezmoi.workingTree | quote }} managed --include=files --path-style=absolute $dir | lines | where {|file| ($file | path parse | get extension) == "xml" })
+
+for file in $tasks {
+  let name = ($file | path parse | get stem)
+  ^schtasks /create /tn $name /xml $file /f
+}
+{{ end -}}

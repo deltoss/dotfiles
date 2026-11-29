@@ -1,0 +1,1 @@
+{{ includeTemplate "windows-task.xml" (dict "arguments" "--headless powershell -NoProfile -Command \"rclone mount --network-mode --no-check-certificate --vfs-cache-mode full --vfs-cache-max-size 20G --buffer-size 128M --dir-cache-time 1h --poll-interval 30s --vfs-read-chunk-size 32M media-dav: W:\"" "longRunning" false) -}}
