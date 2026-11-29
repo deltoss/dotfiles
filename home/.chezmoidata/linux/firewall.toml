@@ -6,6 +6,22 @@ tags = ["all"]
 description = "SSH"
 
 [[firewall.ports]]
+port = 8080
+protocol = "tcp"
+action = "allow"
+tags = ["all"]
+description = "Dagu Web UI (private networks)"
+sources = ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+
+[[firewall.ports]]
+port = 5678
+protocol = "tcp"
+action = "allow"
+tags = ["all"]
+description = "n8n Web UI (private networks)"
+sources = ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+
+[[firewall.ports]]
 port = 47984
 protocol = "tcp"
 action = "allow"

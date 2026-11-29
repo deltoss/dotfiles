@@ -2,7 +2,7 @@
 Description=Dagu workflow automation
 
 [Service]
-ExecStart=/usr/bin/env dagu start-all
+ExecStart=/usr/bin/env dagu start-all --host=0.0.0.0
 Restart=on-failure
 RestartSec=5
 

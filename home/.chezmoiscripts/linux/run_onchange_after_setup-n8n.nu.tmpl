@@ -2,5 +2,6 @@
 #!/usr/bin/env nu
 {{- $script := printf "%s/scripts/setup-n8n.nu" .chezmoi.workingTree }}
 # Script hash: {{ include $script | sha256sum }}
+# Unit hash: {{ include (joinPath .chezmoi.workingTree "home/dot_config/systemd/user/n8n.service") | sha256sum }}
 nu {{ $script | quote }}
 {{ end -}}
