@@ -7,7 +7,6 @@
 {{- if ne .osid "windows" }}
 AppData/ # A directory exclusive to Windows
 .config/windows-tasks/
-.local/bin/pi-mise.cmd
 Documents/PowerShell # I don't use PowerShell on Linux
 
 # Only works on Windows
@@ -24,7 +23,6 @@ mechvibes_custom/
 .config/waybar/
 .config/systemd/
 .config/uwsm/
-.local/bin/pi-mise
 .config/rider/options/linux/
 .local/share/applications/
 

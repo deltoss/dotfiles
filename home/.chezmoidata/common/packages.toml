@@ -15,6 +15,12 @@
 
 # --- mise ---
 [[packages.common]]
+name = "Pi"
+tags = ["all"]
+package_type = "mise"
+id = "npm:@earendil-works/pi-coding-agent"
+
+[[packages.common]]
 name = "cmake"
 description = "Cross-platform build system generator. Needed to build native deps from source."
 tool = "cmake"
