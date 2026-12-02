@@ -17,7 +17,7 @@ if ($ufw_available == false) {
   {{ range .firewall.ports }}
   {{ if or (has "all" .tags) (has $.computerPurpose .tags) }}
   {{ $port := .port | toString | replace "-" ":" }}
-  print $"(ansi green){{ if hasKey . "description" }}{{ .description }}{{ else }}Port {{ .port }}{{ end }}(ansi reset)"
+  print ((ansi green) ++ {{ if hasKey . "description" }}{{ .description | toJson }}{{ else }}{{ printf "Port %v" .port | toJson }}{{ end }} ++ (ansi reset))
   {{ if eq .action "allow" }}
     {{ if hasKey . "sources" }}
       configure-scoped-firewall {{ $port | quote }} {{ .protocol | quote }} {{ .sources | toJson }}
