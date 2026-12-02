@@ -16,6 +16,7 @@
 # --- mise ---
 [[packages.common]]
 name = "Pi"
+tool = "pi"
 tags = ["all"]
 package_type = "mise"
 id = "npm:@earendil-works/pi-coding-agent"
