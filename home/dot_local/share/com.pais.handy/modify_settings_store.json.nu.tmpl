@@ -1,0 +1,22 @@
+#!/usr/bin/env -S nu --stdin
+
+# On a new machine, finish Handy setup first so it initializes the store.
+def main [] {
+  let store = ($in | default --empty '{}' | from json)
+  if $store.settings? == null {
+    return ($store | to json)
+  }
+
+  let preferences = {
+    audio_feedback: true
+    autostart_enabled: true
+    clipboard_handling: copy_to_clipboard
+    custom_words: (open {{ joinPath .chezmoi.workingTree "custom-words.toml" | toJson }} | get words)
+    selected_language: en
+    selected_model: 'handy-computer/cohere-transcribe-2.0-gguf/cohere-transcribe-2.0-Q8_0.gguf'
+    shortcut_activation: push_to_talk
+    start_hidden: true
+  }
+
+  $store | update settings ($store.settings | merge $preferences) | to json
+}

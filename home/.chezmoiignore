@@ -25,6 +25,7 @@ mechvibes_custom/
 .config/uwsm/
 .config/rider/options/linux/
 .local/share/applications/
+.local/share/com.pais.handy/
 
 # Windows reads these from AppData instead (content shared via shared/)
 .config/worktrunk/

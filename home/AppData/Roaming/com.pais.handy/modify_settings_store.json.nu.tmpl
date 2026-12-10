@@ -1,0 +1,28 @@
+#!/usr/bin/env -S nu --stdin
+
+# On a new machine, finish Handy setup first so it initializes the store.
+def main [] {
+  let store = ($in | default --empty '{}' | from json)
+  if $store.settings? == null {
+    return ($store | to json)
+  }
+
+  let preferences = {
+    audio_feedback: true
+    autostart_enabled: true
+    custom_words: (open {{ joinPath .chezmoi.workingTree "custom-words.toml" | toJson }} | get words)
+    paste_method: direct
+    selected_model: 'parakeet-tdt-0.6b-v3'
+    shortcut_activation: push_to_talk
+    start_hidden: true
+  }
+
+  let settings = ($store.settings | merge $preferences)
+  let settings = if $settings.bindings?.transcribe? != null {
+    $settings | update bindings.transcribe.current_binding 'ctrl_left+alt_left+shift_left+v'
+  } else {
+    $settings
+  }
+
+  $store | update settings $settings | to json
+}
