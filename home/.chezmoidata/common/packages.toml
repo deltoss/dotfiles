@@ -87,6 +87,14 @@ tags = ["work"]
 package_type = "mise"
 id = "github:DataDog/pup"
 
+[[packages.common]]
+name = "TeamCity CLI"
+description = "Official JetBrains CLI for TeamCity"
+tool = "teamcity"
+tags = ["work"]
+package_type = "mise"
+id = "github:JetBrains/teamcity-cli"
+
 # --- cargo ---
 [[packages.common]]
 name = "cargo-binstall"
