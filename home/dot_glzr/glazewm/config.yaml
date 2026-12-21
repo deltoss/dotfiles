@@ -276,10 +276,6 @@ window_rules:
       - set-tiling
     match:
       - window_process:
-          equals: "mailspring"
-      - window_process:
-          equals: "Spark Desktop"
-      - window_process:
           equals: olk # Microsoft Outlook
       - window_process:
           equals: 'VirtualBox'

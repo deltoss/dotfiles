@@ -149,7 +149,7 @@ hl.animation({ leaf = "layersOut", enabled = true, speed = 4, bezier = "popBounc
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
-  hl.exec_cmd("uwsm app -- gnome-keyring-daemon --start --components=secrets") -- For apps that needs keychains, e.g. Mailspring
+  hl.exec_cmd("uwsm app -- gnome-keyring-daemon --start --components=secrets")
   hl.exec_cmd("uwsm app -- waybar")
   hl.exec_cmd("uwsm app -- udiskie")
   hl.exec_cmd("uwsm app -- xremap --watch=config,device " .. config_home .. "/xremap/config.yml")
@@ -199,7 +199,6 @@ hl.window_rule({ match = { class = "^(Postman|postman|[Bb]runo)$" }, workspace =
 hl.window_rule({ match = { class = "^(VirtualBoxVM)$" }, workspace = "5" })
 hl.window_rule({ match = { class = ".+[Oo]bsidian$" }, workspace = "6" })
 hl.window_rule({ match = { class = "^([Tt]odoist)$" }, workspace = "7" })
-hl.window_rule({ match = { class = "^(Mailspring|mailspring)$" }, workspace = "8" })
 hl.window_rule({ match = { class = "^(com\\.obsproject\\.Studio)$" }, workspace = "8" })
 hl.window_rule({ match = { class = "^(VirtualBox Manager)$" }, workspace = "8" })
 hl.window_rule({ match = { class = "^(discord|Slack)$" }, workspace = "9" })
@@ -548,7 +547,6 @@ hl.bind("SUPER + W", function()
   wallpaper.shuffle(wp_dir)
 end)
 hl.bind("SUPER + ALT + W", apps.run_or_raise("ONLYOFFICE", "uwsm app -- flatpak run org.onlyoffice.desktopeditors"))
-hl.bind("SUPER + M", apps.run_or_raise("Mailspring", "uwsm app -- mailspring"))
 hl.bind(PRIMARYMOD .. " + Period", apps.run_or_raise("1password", "uwsm app -- 1password --quick-access"))
 hl.bind(PRIMARYMOD .. " + Space", apps.run_or_raise("1password", "uwsm app -- 1password"))
 hl.bind("SUPER + Slash", hl.dsp.workspace.toggle_special("term"))

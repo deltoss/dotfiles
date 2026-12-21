@@ -354,9 +354,10 @@ package_type = "winget"
 id = "Bruno.Bruno"
 
 [[packages.windows]]
+description = "Scriptable email CLI"
 tags = ["personal"]
 package_type = "winget"
-id = "Foundry376.Mailspring"
+id = "Pimalaya.Himalaya"
 
 [[packages.windows]]
 tags = ["personal"]
