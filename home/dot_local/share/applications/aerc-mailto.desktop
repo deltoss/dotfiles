@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=aerc
+Exec=wezterm start --class aerc -- aerc %u
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/mailto;

@@ -23,6 +23,7 @@ def main [] {
   video-aliases | each { |mime| set-default "vlc.desktop" $mime }
   set-default "yazi.desktop" "inode/directory"
   set-default "app.zen_browser.zen.desktop" "application/pdf"
+  set-default "aerc-mailto.desktop" "x-scheme-handler/mailto"
   set-default "zellij-code-editor.desktop" "text"
   set-default "zellij-code-editor.desktop" "application/sql"
   set-default "zellij-code-editor.desktop" "application/x-ruby"
