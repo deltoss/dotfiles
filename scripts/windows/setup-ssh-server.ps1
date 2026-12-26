@@ -59,13 +59,11 @@ function Configure-SSHServerSettings {
     'AuthorizedKeysFile .ssh/authorized_keys'
   )
 
-  foreach ($change in $linesToAdd) {
-    $key = $change.Split(' ')[0]
-    # Remove any existing commented/uncommented versions
-    (Get-Content $sshdConfigPath) | Where-Object { $_ -notmatch "^#?$key" } | Set-Content $sshdConfigPath
-    # Append the new setting
-    Add-Content $sshdConfigPath $change
+  # Put the settings before Match blocks and remove password overrides.
+  $config = Get-Content $sshdConfigPath | Where-Object {
+    $_ -notin $linesToAdd -and $_ -notmatch '^\s*PasswordAuthentication[\s=]'
   }
+  $linesToAdd + @($config) | Set-Content $sshdConfigPath
 
   $pwshPath = (Get-Command pwsh).Source
   $NewItemPropertyParams = @{
