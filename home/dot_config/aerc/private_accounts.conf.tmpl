@@ -1,10 +1,8 @@
-{{- if eq .computerPurpose "personal" -}}
 [Personal]
-source            = {{ onepasswordRead "op://Personal/Posteo/AERC/source" }}
+source            = {{ .aerc_posteo_source }}
 source-cred-cmd   = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
-outgoing          = {{ onepasswordRead "op://Personal/Posteo/AERC/outgoing" }}
+outgoing          = {{ .aerc_posteo_outgoing }}
 outgoing-cred-cmd = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
 default           = INBOX
-from              = {{ onepasswordRead "op://Personal/Posteo/email" }}
+from              = {{ .aerc_posteo_email }}
 cache-headers     = true
-{{- end -}}
