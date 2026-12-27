@@ -1,5 +1,5 @@
 {{ if eq .computerPurpose "personal" -}}
 #!/usr/bin/env nu
 
-^op read 'op://Personal/GPG Keys/Inbox Encryption' | ^gpg --import
+^op read 'op://Personal/Inbox Encryption GPG Key/Private Key.asc' | ^gpg --import
 {{ end -}}
