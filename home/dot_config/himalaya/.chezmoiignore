@@ -1,0 +1,3 @@
+{{- if ne .computerPurpose "personal" }}
+**
+{{- end }}
