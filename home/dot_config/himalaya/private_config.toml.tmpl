@@ -1,7 +1,7 @@
 [accounts.Posteo]
 default = true
-email = {{ .aerc_posteo_email | toJson }}
+email = {{ .posteo_email | toJson }}
 
-imap.server = "imaps://posteo.de:993"
-imap.sasl.plain.authcid = {{ .aerc_posteo_email | toJson }}
+imap.server = {{ .posteo_imap_url | toJson }}
+imap.sasl.plain.authcid = {{ .posteo_email | toJson }}
 imap.sasl.plain.passwd.command = ["op", "read", "op://Personal/Posteo/APP PASSWORDS/Himalaya"]

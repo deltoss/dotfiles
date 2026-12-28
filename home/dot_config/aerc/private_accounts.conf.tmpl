@@ -1,8 +1,9 @@
+{{- $imap := urlParse .posteo_imap_url -}}
 [Posteo]
-source            = {{ .aerc_posteo_source }}
+source            = {{ set $imap "userinfo" (urlquery .posteo_email) | urlJoin }}
 source-cred-cmd   = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
-outgoing          = {{ .aerc_posteo_outgoing }}
+outgoing          = {{ .posteo_smtp_url }}
 outgoing-cred-cmd = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
 default           = INBOX
-from              = {{ .aerc_posteo_email }}
+from              = {{ .posteo_email }}
 cache-headers     = true
