@@ -1,0 +1,5 @@
+{{- if eq .osid "windows" }}
+options/linux/
+{{- else }}
+options/windows/
+{{- end }}

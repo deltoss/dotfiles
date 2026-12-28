@@ -1,0 +1,3 @@
+{{- if or (ne .osid "linux-cachyos") (ne .computerPurpose "personal") }}
+gufo
+{{- end }}

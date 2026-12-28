@@ -1,39 +1,9 @@
 # Ignore files or directories on different OS
 # See https://www.chezmoi.io/user-guide/manage-machine-to-machine-differences/#ignore-files-or-a-directory-on-different-machines
-# Keep machine-local monitor choices out of the source.
-.config/hypr/monitor-layout.lua
-# Dirs that's not managed by this repository
-.config/hypr/lib/autoload/
 {{- if ne .osid "windows" }}
 AppData/ # A directory exclusive to Windows
-.config/windows-tasks/
-Documents/PowerShell # I don't use PowerShell on Linux
-
-# Only works on Windows
-mechvibes_custom/
-.config/Bulk Rename Utility
-.config/autohotkey
-.glzr/
-.config/rider/options/windows/
 {{- end }}
 
 {{- if eq .osid "windows" }}
-# Only works on Linux
-.config/hypr/
-.config/waybar/
-.config/systemd/
-.config/uwsm/
-.config/rider/options/linux/
 .local/share/applications/
-.local/share/com.pais.handy/
-
-# Windows reads these from AppData instead (content shared via shared/)
-.config/worktrunk/
-.config/com.pais.handy/
-.config/copyq/
-.config/ghb/
-{{- end }}
-# Gufo Podman wrapper is only for personal CachyOS machines.
-{{- if or (ne .osid "linux-cachyos") (ne .computerPurpose "personal") }}
-.local/bin/gufo
 {{- end }}
