@@ -7,3 +7,6 @@ outgoing-cred-cmd = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
 default           = INBOX
 from              = {{ .posteo_email }}
 cache-headers     = true
+address-book-cmd  = carddav-query -S Posteo -- %s
+carddav-source   = https://{{ .posteo_email | urlquery }}@posteo.de:8843/addressbooks/{{ .posteo_email | splitList "@" | first | urlquery }}/default/
+carddav-source-cred-cmd = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
