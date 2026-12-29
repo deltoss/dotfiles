@@ -306,7 +306,12 @@ export def main [
   --type(-t): string = "" # Limit updates to one package type.
 ]: nothing -> nothing {
   let data = read-machine-data
-  let plan = update-plan $data --type $type
+  let packages = update-plan $data --type $type
+  let plan = if $type in ["" commands] {
+    $packages | append {name: chezmoi, package_type: commands, script: "^chezmoi upgrade", reason: ""}
+  } else {
+    $packages
+  }
   validate-update-plan $plan
   if $dry_run {
     print-update-plan $plan
