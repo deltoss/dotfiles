@@ -23,12 +23,6 @@ layout {
                 command "opencode"
                 start_suspended true
             }
-            pane {
-                name "🤖 Claude"
-                command "claude"
-                args "--allow-dangerously-skip-permissions"
-                start_suspended true
-            }
         }
         pane size=1 borderless=true {
             plugin location="status-bar"

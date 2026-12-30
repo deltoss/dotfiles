@@ -30,12 +30,6 @@ layout name="👾 Coding" {
                 start_suspended true
             }
             pane {
-                name "🤖 Claude"
-                command "claude"
-                args "--allow-dangerously-skip-permissions"
-                start_suspended true
-            }
-            pane {
                 name "🌐 HTTP"
                 command "nvim"
                 args "~/HTTP/"

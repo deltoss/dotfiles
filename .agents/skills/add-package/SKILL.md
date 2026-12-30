@@ -15,7 +15,7 @@ Add package to install lists. Write `[[packages.<scope>]]` entry in right
 `home/.chezmoidata/<scope>/packages.toml`, official method only, then validate.
 
 Two machines: **Windows** and **Linux**.
-Edit source here. **Never run `chezmoi apply`**. User does that.
+Run commands from the repository root. Edit source only; the user runs `chezmoi apply`.
 
 Existing entries = schema source of truth. Read the target file first; fields are self-explanatory from examples. Copy the nearest entry of the same `package_type` and adapt.
 
@@ -80,6 +80,5 @@ distro's container under `.containers/` (see its `README.md`) and fix the entry
 until it installs clean. CLI tool → also run it. Windows-only entry → skip.
 
 **8. Report + docs.** Package + file, command/source per OS, why official,
-caveats (unverified, no build for an OS, post-install step, version pin). Update
-`README.md` if the package is a prerequisite or needs a documented manual step.
-Match the existing tone.
+caveats (unverified, no build for an OS, post-install step, version pin). If a
+prerequisite or manual step belongs in `README.md`, ask for approval before editing it.

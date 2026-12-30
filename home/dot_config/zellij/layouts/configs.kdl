@@ -17,12 +17,6 @@ layout {
                 command "opencode"
                 start_suspended true
             }
-            pane {
-                name "🤖 Claude"
-                command "claude"
-                args "--allow-dangerously-skip-permissions"
-                start_suspended true
-            }
         }
     }
     tab_template name="config_tab" {
@@ -87,13 +81,6 @@ layout {
                     args "-n" "-c" "cd (^chezmoi source-path | str trim); opencode"
                     start_suspended true
                 }
-                pane {
-                    name "🤖 Claude"
-                    command "nu"
-                    args "-n" "-c" "cd (^chezmoi source-path | str trim); claude --allow-dangerously-skip-permissions"
-                args 
-                    start_suspended true
-                }
             }
         }
         pane size=1 borderless=true {
@@ -133,12 +120,6 @@ layout {
                     name "🤖 OpenCode"
                     command "nu"
                     args "-n" "-c" "cd (^zoxide query serversdotfiles | str trim); opencode"
-                    start_suspended true
-                }
-                pane {
-                    name "🤖 Claude"
-                    command "nu"
-                    args "-n" "-c" "cd (^zoxide query serversdotfiles | str trim); claude --allow-dangerously-skip-permissions"
                     start_suspended true
                 }
             }
