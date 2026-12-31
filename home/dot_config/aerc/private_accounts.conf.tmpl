@@ -1,8 +1,9 @@
 {{- $imap := urlParse .posteo_imap_url -}}
+{{- $smtp := urlParse .posteo_smtp_url -}}
 [Posteo]
 source            = {{ set $imap "userinfo" (urlquery .posteo_email) | urlJoin }}
 source-cred-cmd   = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
-outgoing          = {{ .posteo_smtp_url }}
+outgoing          = {{ set $smtp "userinfo" (urlquery .posteo_email) | urlJoin }}
 outgoing-cred-cmd = op read 'op://Personal/Posteo/APP PASSWORDS/Aerc'
 default           = INBOX
 from              = {{ .posteo_email }}
