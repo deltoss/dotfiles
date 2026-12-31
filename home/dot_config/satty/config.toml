@@ -4,14 +4,14 @@
 actions-on-escape = []
 
 [keybinds]
-pointer = "m"     # [M]ove
-crop = "c"
-brush = "d"       # [D]raw
-line = "l"
-arrow = "a"
-rectangle = "r"
-ellipse = "e"
-text = "t"
-marker = "n"      # [N]umbered marker
-blur = "p"        # [P]ixelate
-highlight = "h"
+"m" = "pointer"   # [M]ove
+"c" = "crop"
+"d" = "brush"     # [D]raw
+"l" = "line"
+"a" = "arrow"
+"r" = "rectangle"
+"e" = "ellipse"
+"t" = "text"
+"n" = "marker"    # [N]umbered marker
+"p" = "blur"      # [P]ixelate
+"h" = "highlight"
